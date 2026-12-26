@@ -1,430 +1,379 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Harry Patria — Principal AI Software Engineer building agentic AI, enterprise software and decision systems.">
-  <meta property="og:title" content="Harry Patria — AI Engineer & Researcher">
-  <meta property="og:description" content="Applied AI. Enterprise engineering. Strategic thinking.">
-  <meta property="og:type" content="website">
-  <title>Harry Patria — AI Engineer & Researcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --background: #fff;
-      --foreground: #171717;
-      --card: #fff;
-      --card-foreground: #171717;
-      --muted: #f5f5f5;
-      --muted-foreground: #737373;
-      --border: #e5e5e5;
-      --input: #e5e5e5;
-      --primary: #171717;
-      --primary-foreground: #fafafa;
-      --accent: #f5f5f5;
-      --accent-foreground: #171717;
-      --ring: #a3a3a3;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --radius: 14px;
-      --container: 1160px;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.05);
-      --shadow-md: 0 12px 32px rgba(0,0,0,.07);
-    }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.65 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    img{max-width:100%}
-    .container{width:min(var(--container),calc(100% - 48px));margin-inline:auto}
-    .mono,.eyebrow,.nav-kicker,.meta,.tag,.metric-label{font-family:"DM Mono",monospace}
-    .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#737373;font-weight:500}
-    .muted{color:var(--muted-foreground)}
-    .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,229,229,.85)}
-    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.04em;font-family:Manrope,sans-serif}
-    .brand-mark{width:30px;height:30px;border-radius:9px;background:#171717;color:#fff;display:grid;place-items:center;font:700 11px "DM Mono";letter-spacing:-.04em}
-    .nav-links{display:flex;align-items:center;gap:27px;font-size:13px;color:#525252}
-    .nav-links a:hover,.footer-links a:hover{color:var(--blue)}
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .button{height:44px;padding:0 16px;border:1px solid var(--border);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:600;transition:background .18s,border-color .18s,transform .18s}
-    .button:hover{transform:translateY(-1px);border-color:#a3a3a3}
-    .button-primary{background:var(--primary);border-color:var(--primary);color:#fff}
-    .button-primary:hover{background:#333;color:#fff}
-    .button-quiet{background:#fff}
-    .icon{width:16px;height:16px;display:inline-block;vertical-align:middle;flex:none}
-    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--border);background:#fff;border-radius:9px;align-items:center;justify-content:center}
-    .hero{padding:92px 0 74px}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:72px;align-items:center}
-    .availability{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 11px;font-size:12px;color:#525252;background:#fff;margin-bottom:24px}
-    .status-dot{width:7px;height:7px;background:#16a34a;border-radius:50%;box-shadow:0 0 0 3px #dcfce7}
-    h1,h2,h3,p{margin-top:0}
-    h1{font:800 clamp(46px,6.3vw,78px)/1.03 Manrope,sans-serif;letter-spacing:-.075em;margin:0 0 22px;max-width:740px}
-    h1 span{color:#737373}
-    .hero-copy{font-size:18px;line-height:1.7;color:#525252;max-width:630px;margin-bottom:27px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-    .socials{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:#737373}
-    .socials a{border-bottom:1px solid transparent}
-    .socials a:hover{color:var(--blue);border-color:#bfdbfe}
-    .profile-card{border:1px solid var(--border);border-radius:18px;padding:18px;background:linear-gradient(145deg,#fafafa,#fff 58%);box-shadow:var(--shadow-md);position:relative;overflow:hidden}
-    .profile-card:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#eff6ff;right:-90px;top:-100px;z-index:0}
-    .profile-top{position:relative;display:flex;align-items:center;justify-content:space-between;z-index:1;margin-bottom:28px}
-    .profile-label{font:11px "DM Mono";color:#737373;letter-spacing:.08em}
-    .profile-chip{font-size:10px;border:1px solid var(--border);padding:5px 8px;border-radius:6px;background:#fff;color:#525252}
-    .profile-monogram{height:210px;border-radius:12px;background:#f1f5f9;display:grid;place-items:center;position:relative;overflow:hidden}
-    .profile-monogram:before,.profile-monogram:after{content:"";position:absolute;border:1px solid #dbeafe;border-radius:50%;width:240px;height:240px}
-    .profile-monogram:after{width:170px;height:170px}
-    .monogram{font:800 82px/.9 Manrope;letter-spacing:-.1em;color:#171717;z-index:1}
-    .profile-bottom{display:flex;justify-content:space-between;gap:15px;padding:17px 2px 2px;align-items:end}
-    .profile-bottom strong{display:block;font:700 16px Manrope;letter-spacing:-.03em}
-    .profile-bottom small{font-size:12px;color:#737373}
-    .profile-index{font:11px "DM Mono";color:#a3a3a3}
-    .proof{border-block:1px solid var(--border);background:#fafafa}
-    .proof-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-    .proof-item{padding:22px 20px;border-right:1px solid var(--border)}
-    .proof-item:last-child{border:0}
-    .proof-value{font:700 25px Manrope;letter-spacing:-.06em;display:block}
-    .metric-label{font-size:10px;letter-spacing:.04em;color:#737373;text-transform:uppercase}
-    section{padding:82px 0;border-bottom:1px solid var(--border)}
-    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:30px}
-    .section-title{font:700 clamp(28px,3.5vw,42px)/1.12 Manrope;letter-spacing:-.065em;margin:9px 0 0}
-    .section-description{max-width:440px;color:#737373;font-size:14px;line-height:1.7;margin:0}
-    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .principle{border:1px solid var(--border);border-radius:var(--radius);padding:21px;background:#fff;min-height:174px}
-    .principle-no{font:11px "DM Mono";color:#a3a3a3}
-    .principle h3{font:700 16px Manrope;letter-spacing:-.03em;margin:25px 0 7px}
-    .principle p{font-size:13px;color:#737373;margin:0;line-height:1.65}
-    .capability-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
-    .capability-lead{font:600 clamp(23px,3vw,34px)/1.3 Manrope;letter-spacing:-.055em;max-width:390px}
-    .capability-lead span{color:#737373}
-    .capability-list{border-top:1px solid var(--border)}
-    .capability{display:grid;grid-template-columns:36px 1fr 18px;gap:14px;align-items:center;padding:17px 4px;border-bottom:1px solid var(--border)}
-    .capability-index{font:11px "DM Mono";color:#a3a3a3}
-    .capability strong{display:block;font-size:14px;font-weight:600}
-    .capability small{display:block;color:#737373;font-size:12px;margin-top:2px}
-    .capability svg{color:#a3a3a3}
-    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .project{border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;min-height:248px;background:#fff;transition:border-color .18s,box-shadow .18s,transform .18s}
-    .project:hover{border-color:#c4c4c4;box-shadow:var(--shadow-md);transform:translateY(-2px)}
-    .project-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .project-type{font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:#737373}
-    .project-mark{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;color:#525252;background:#fafafa}
-    .project h3{font:700 19px Manrope;letter-spacing:-.045em;margin:22px 0 7px}
-    .project p{font-size:13px;color:#737373;line-height:1.65;margin:0 0 16px;max-width:480px}
-    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}
-    .tag{font-size:10px;color:#525252;background:#fafafa;border:1px solid var(--border);border-radius:6px;padding:4px 7px}
-    .project-link{font-size:12px;font-weight:600;color:#171717;margin-top:auto;display:inline-flex;align-items:center;gap:7px}
-    .project-link:hover{color:var(--blue)}
-    .visual-shell{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:#fafafa}
-    .visual-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:17px}
-    .visual-header strong{font:600 13px Manrope}
-    .visual-header span{font:10px "DM Mono";color:#737373}
-    .featured-asset{min-height:260px;border:1px solid var(--border);border-radius:10px;background:#fff;display:grid;place-items:center;padding:20px}
-    .featured-asset img{display:block;width:100%;height:350px;object-fit:contain}
-    .asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-    .asset-card{border:1px solid var(--border);border-radius:10px;background:#fff;padding:12px;min-width:0}
-    .asset-card img{width:100%;height:140px;object-fit:contain;display:block}
-    .asset-card figcaption{font-size:11px;color:#525252;margin-top:8px;overflow-wrap:anywhere}
-    .asset-status{font-size:11px;color:#737373;margin:12px 2px 0}
-    .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .research-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-    .research-card h3{font:600 15px Manrope;letter-spacing:-.03em;margin:22px 0 7px}
-    .research-card p{font-size:12px;color:#737373;margin:0}
-    .contact-card{border:1px solid var(--border);border-radius:18px;padding:clamp(25px,5vw,48px);display:flex;align-items:end;justify-content:space-between;gap:30px;background:linear-gradient(120deg,#fafafa,#fff)}
-    .contact-card h2{font:700 clamp(29px,4vw,46px)/1.12 Manrope;letter-spacing:-.065em;margin:10px 0 10px;max-width:570px}
-    .contact-card p{font-size:13px;color:#737373;margin:0}
-    footer{padding:27px 0 38px;color:#737373;font-size:11px}
-    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .footer-links{display:flex;gap:16px}
-    .mobile-panel{display:none}
-    a:focus-visible,button:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
-    @media(max-width:850px){
-      .hero-grid{grid-template-columns:1fr .72fr;gap:30px}
-      .capability-layout{gap:35px}
-      .nav-links{gap:15px}
-      .section-heading{align-items:start;flex-direction:column}
-    }
-    @media(max-width:640px){
-      .container{width:calc(100% - 32px)}
-      .nav{height:62px}
-      .nav-links{display:none}
-      .menu-toggle{display:inline-flex}
-      .nav-cta{display:none}
-      .mobile-panel{position:absolute;top:62px;left:0;right:0;padding:10px 16px 16px;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-md)}
-      .mobile-panel[data-open="true"]{display:grid;gap:4px}
-      .mobile-panel a{min-height:44px;display:flex;align-items:center;padding:10px;border-radius:8px;font-size:14px;color:#525252}
-      .mobile-panel a:hover{background:#f5f5f5}
-      .hero{padding:57px 0 48px}
-      .hero-grid{grid-template-columns:1fr;gap:30px}
-      h1{font-size:clamp(43px,13vw,62px)}
-      .hero-copy{font-size:16px}
-      .profile-card{max-width:430px}
-      .profile-monogram{height:160px}
-      .proof-grid{grid-template-columns:1fr 1fr}
-      .proof-item{padding:17px 13px;border-bottom:1px solid var(--border)}
-      .proof-item:nth-child(2){border-right:0}
-      .proof-item:nth-child(n+3){border-bottom:0}
-      section{padding:62px 0}
-      .principles,.project-grid,.research-grid{grid-template-columns:1fr}
-      .principle{min-height:0}
-      .principle h3{margin-top:16px}
-      .capability-layout{grid-template-columns:1fr;gap:24px}
-      .asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .featured-asset{min-height:190px;padding:12px}
-      .featured-asset img{height:230px}
-      .asset-card img{height:115px}
-      .contact-card{display:block}
-      .contact-card .button{margin-top:22px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harry Patria — Principal AI Software Engineer building agentic AI, enterprise software and decision systems.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Harry Patria — AI Engineer &amp; Researcher">
+<meta property="og:description" content="Applied AI. Enterprise engineering. Strategic thinking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harrypatria.github.io/">
+<link rel="canonical" href="https://harrypatria.github.io/">
+<title>Harry Patria — AI Engineer &amp; Researcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='white'%3EHP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* set theme before first paint */
+(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.dataset.theme=t;document.documentElement.classList.add("js")})();
+</script>
+<style>
+/* shadcn/ui "zinc" tokens */
+:root{
+  --bg:#fff;--fg:#09090b;--card:#fff;--muted:#f4f4f5;--muted-fg:#63636b;--border:#e4e4e7;--ring:#a1a1aa;
+  --primary:#18181b;--primary-fg:#fafafa;--blue:#2563eb;--blue-soft:#eff6ff;--bad:#c81e1e;--bad-soft:#fef2f2;
+  --radius:.75rem;--shadow:0 24px 60px -28px rgba(24,24,27,.28);
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#09090b;--fg:#fafafa;--card:#0f0f12;--muted:#1c1c20;--muted-fg:#a1a1aa;--border:#27272a;--ring:#52525b;
+  --primary:#fafafa;--primary-fg:#18181b;--blue:#60a5fa;--blue-soft:#111c33;--bad:#f87171;--bad-soft:#2a1215;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.8);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
+
+/* buttons, badges, cards */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s,opacity .15s}
+.btn:hover{background:var(--muted)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+.btn-primary:hover{background:var(--primary);opacity:.87}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-icon{width:40px;padding:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:500;padding:2px 9px;border-radius:6px;background:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{height:64px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.mark{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--primary);color:var(--primary-fg);font-size:11px;font-weight:700}
+.links{display:flex;gap:4px}
+.links a{font-size:14px;color:var(--muted-fg);padding:6px 11px;border-radius:7px}
+.links a:hover,.links a[aria-current]{color:var(--fg);background:var(--muted)}
+.actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search{gap:10px;color:var(--muted-fg);font-weight:400}
+kbd{font:500 11px var(--mono);border:1px solid var(--border);border-radius:5px;padding:0 5px;background:var(--muted)}
+.sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+.menu-btn{display:none}
+
+/* story */
+.hero{position:relative;padding:72px 0 0;text-align:center}
+.hero::before{content:"";position:absolute;inset:0 0 40% 0;z-index:-1;background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
+h1{font-size:clamp(2.2rem,4.6vw,3.75rem);line-height:1.06;letter-spacing:-.05em;font-weight:600;max-width:22ch;margin:0 auto 18px;text-wrap:balance}
+.lead{font-size:1.125rem;color:var(--muted-fg);text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 40px}
+.btn-lg{min-height:48px;padding:0 22px;font-size:15px}
+.copy{font-family:var(--mono)}
+.count{font:500 12px var(--mono);border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-left:8px}
+.count:empty{display:none}
+section.block{padding:112px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
+h2.title{font-size:clamp(1.85rem,3.8vw,3rem);letter-spacing:-.045em;line-height:1.08;font-weight:600;text-wrap:balance}
+.head p{color:var(--muted-fg);margin-top:8px}
+
+/* interactive frame */
+.frame{overflow:hidden;box-shadow:var(--shadow);text-align:left}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--border)}
+.bar strong{font-size:14px;font-weight:600}
+.tools{display:flex;gap:6px;margin-left:auto}.tools .btn{min-height:34px;height:34px;font-size:13px}.tools .btn-icon{width:34px}
+.pan{overflow-x:auto;background:#fff;overscroll-behavior-x:contain}
+.canvas{width:100%;margin-inline:auto}
+.canvas object,.canvas img{display:block;width:100%;height:100%}
+.hint{display:none;font-size:12px;color:var(--muted-fg);margin-top:8px}
+.tabs{display:flex;gap:2px;padding:3px;background:var(--muted);border-radius:9px;margin-left:-8px}
+.tabs button{font-size:13px;font-weight:500;color:var(--muted-fg);padding:4px 12px;border-radius:7px}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* lists */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.book{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px}
+.book h3{font-size:1rem;font-weight:600;line-height:1.35}.book p{font-size:13px;color:var(--muted-fg)}
+.apps{margin-top:14px}
+.act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.act li{border:1px solid #2f2f35;border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.act h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}.act p{margin-bottom:14px;font-size:14px}
+.act .btn{margin-top:auto}
+.contact{margin-top:112px;background:#18181b;color:#fafafa;border-radius:20px;padding:clamp(24px,5vw,56px);border:1px solid #27272a}
+.contact h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.contact p{color:#a1a1aa}
+.contact .btn{background:#fafafa;color:#18181b;border-color:#fafafa}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:32px 0 44px;font-size:13px;color:var(--muted-fg)}
+.foot div{display:flex;flex-wrap:wrap;gap:8px 20px}.foot a:hover{color:var(--fg)}
+/* dialogs: command menu, mobile sheet, diagram viewer */
+dialog{color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(3px)}
+#cmd{width:min(520px,100% - 32px);margin-top:14vh}
+#cmd input{width:100%;border:0;border-bottom:1px solid var(--border);background:transparent;padding:16px 18px;outline:0;font-size:16px}
+#cmd ul{padding:6px;max-height:50vh;overflow:auto}
+#cmd li a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;font-size:14px}
+#cmd li a span{color:var(--muted-fg)}
+#cmd li a:hover,#cmd li a.on{background:var(--muted)}
+#cmd .empty{padding:18px;color:var(--muted-fg);font-size:14px}
+#sheet{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(300px,86vw);border-width:0 0 0 1px;border-radius:0;padding:14px}
+#sheet nav{display:grid;gap:2px;margin-top:12px}
+#sheet nav a{padding:11px 12px;border-radius:8px}#sheet nav a:hover{background:var(--muted)}
+.close{margin-left:auto;display:flex}
+body:has(dialog[open]){overflow:hidden}
+
+#viewer{width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer .pan{flex:1;overflow:auto;display:flex}
+#viewer .canvas{margin:auto;flex:none}
+@media(max-width:1000px){
+  .links,.search span,.search kbd{display:none}
+  .search{width:40px;padding:0}.menu-btn{display:inline-flex}
+  .act{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .frame .canvas{width:860px}
+  .frame.fit .canvas{width:100%}
+  .hint{display:block}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 24px)}
+  .hero{padding-top:44px}.cta .btn{flex:1 1 100%}
+  section.block{padding-top:72px}.contact{margin-top:72px}
+  .grid2,.act{grid-template-columns:minmax(0,1fr)}
+  .nav{gap:10px}.nav-cta{display:none}
+  .bar{flex-wrap:wrap}.zoomt{display:inline-flex}
+}
+@media(min-width:761px){.zoomt{display:none}}
+html:not(.js) .needs-js{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Harry Patria home"><span class="brand-mark">HP</span><span>Harry Patria</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#work">Work</a><a href="#research">Research</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="button button-primary nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-panel">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#top"><span class="mark">HP</span>Harry Patria</a>
+  <nav class="links" aria-label="Primary"><a href="#top">senior-fde</a><a href="#explore">Repositories</a><a href="#learn">Handbooks</a><a href="#join">Contribute</a></nav>
+  <div class="actions">
+    <button class="btn search needs-js" id="cmd-open" aria-label="Search this site"><svg class="i"><use href="#i-search"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+    <button class="btn btn-ghost btn-icon needs-js" id="theme" aria-label="Switch colour theme"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+    <a class="btn btn-primary nav-cta" href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg>Star<span class='count' data-stars></span></a>
+    <button class="btn btn-icon menu-btn needs-js" id="menu" aria-label="Open navigation"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <div class="hero" id="top">
+    <h1>Stop AI coding agents from hallucinating premature code.</h1>
+    <p class="lead">senior-fde blocks the build until your spec passes. Open source.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg>Star senior-fde<span class='count' data-stars></span></a><button class="btn btn-lg copy needs-js" data-copy="npx senior-fde" aria-label="Copy the command npx senior-fde">npx senior-fde<svg class="i"><use href="#i-copy"/></svg></button></div>
+    <figure class="card frame" data-name="One prompt, followed to proof">
+  <div class="bar"><strong>One prompt, followed to proof</strong><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View One prompt, followed to proof full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
+  <div class="pan" tabindex="0" role="region" aria-label="One prompt, followed to proof"><div class="canvas" style="aspect-ratio:1200/520" data-src="assets/claude-journey.svg" data-alt="The senior-fde journey: a prompt passes discovery, specification and a validation gate before code, ending in verified results"><noscript><img src="assets/claude-journey.svg" alt="The senior-fde journey: a prompt passes discovery, specification and a validation gate before code, ending in verified results"></noscript></div></div>
+</figure>
+    <p class="hint">Swipe the diagram to follow it.</p>
+  </div>
+
+  <section class="block" id="how">
+    <div class="head"><div><h2 class="title">An agent is a loop, not a prompt</h2><p>Six stages, with every result fed back.</p></div>
+      <a class="btn" href="https://github.com/Harrypatria/Agentic-AI-Masterclass-Handbook-Usecases-Convergeni" target="_blank" rel="noopener">Learn it in the masterclass repo<svg class="i"><use href="#i-out"/></svg></a></div>
+    <figure class="card frame" data-name="Production agentic AI">
+  <div class="bar"><strong>Production agentic AI</strong><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View Production agentic AI full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
+  <div class="pan" tabindex="0" role="region" aria-label="Production agentic AI"><div class="canvas" style="aspect-ratio:1200/268" data-src="assets/agentic-pipeline.svg" data-alt="Six-stage agent loop: intent, retrieve, augment, reason, act and evaluate"><noscript><img src="assets/agentic-pipeline.svg" alt="Six-stage agent loop: intent, retrieve, augment, reason, act and evaluate"></noscript></div></div>
+</figure>
+  </section>
+
+  <section class="block" id="explore">
+    <div class="head"><div><h2 class="title">Pick a repo. Run it today.</h2><p>Select any tile to open its code.</p></div>
+      <a class="btn" href="https://github.com/Harrypatria?tab=repositories" target="_blank" rel="noopener">Browse all repositories<svg class="i"><use href="#i-out"/></svg></a></div>
+    <figure class="card frame" data-name="Periodic table of repositories">
+  <div class="bar"><strong>Periodic table of repositories</strong><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View Periodic table of repositories full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
+  <div class="pan" tabindex="0" role="region" aria-label="Periodic table of repositories"><div class="canvas" style="aspect-ratio:1200/572" data-src="assets/repo-periodic-table.svg" data-alt="Clickable periodic table of repositories grouped by domain, with stars and forks"><noscript><img src="assets/repo-periodic-table.svg" alt="Clickable periodic table of repositories grouped by domain, with stars and forks"></noscript></div></div>
+</figure>
+  </section>
+
+  <section class="block" id="proof">
+    <div class="head"><div><h2 class="title">Built on field work</h2><p>Energy, research and enterprise delivery, turned into tools you can use.</p></div></div>
+    <figure class="card frame" data-name="Impact">
+  <div class="bar"><div class="tabs needs-js" role="group" aria-label="Choose a view"><button aria-pressed="true" data-src="assets/impact-sankey.svg" data-ratio="1200/396" data-name="Impact" data-alt="Impact ledger from foundations through platforms to outcomes">Impact</button><button aria-pressed="false" data-src="assets/leadership-radial.svg" data-ratio="1200/412" data-name="Credentials" data-alt="Scale, education, awards and certifications">Credentials</button></div><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View Impact full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
+  <div class="pan" tabindex="0" role="region" aria-label="Impact"><div class="canvas" style="aspect-ratio:1200/396" data-src="assets/impact-sankey.svg" data-alt="Impact ledger from foundations through platforms to outcomes"><noscript><img src="assets/impact-sankey.svg" alt="Impact ledger from foundations through platforms to outcomes"></noscript></div></div>
+</figure>
+  </section>
+
+  <section class="block" id="learn">
+    <div class="head"><div><h2 class="title">Learn it free</h2><p>Open-access handbooks.</p></div><a class="btn" href="https://convergeni.com/" target="_blank" rel="noopener">Read on Convergeni<svg class="i"><use href="#i-out"/></svg></a></div>
+    <div class="grid2">
+      <article class="card book"><div><h3>The Forward Deployed Engineer's Handbook</h3><p>From customer signal to production impact</p></div><a class="btn" href="https://doi.org/10.5281/zenodo.25210594" target="_blank" rel="noopener" aria-label="DOI for The Forward Deployed Engineer's Handbook" >DOI<svg class="i"><use href="#i-out"/></svg></a></article>
+      <article class="card book"><div><h3>Agentic AI Engineering Handbook</h3><p>Building AI software and databases</p></div><a class="btn" href="https://doi.org/10.5281/zenodo.22139547" target="_blank" rel="noopener" aria-label="DOI for Agentic AI Engineering Handbook" >DOI<svg class="i"><use href="#i-out"/></svg></a></article>
+      <article class="card book"><div><h3>Data Analytics and AI in ESG</h3><p>Climate change and sustainability</p></div><a class="btn" href="https://doi.org/10.5281/zenodo.23399742" target="_blank" rel="noopener" aria-label="DOI for Data Analytics and AI in ESG" >DOI<svg class="i"><use href="#i-out"/></svg></a></article>
+      <article class="card book"><div><h3>Data Science &amp; AI, Fundamental hingga Terapan</h3><p>In Bahasa Indonesia</p></div><a class="btn" href="https://doi.org/10.5281/zenodo.22811275" target="_blank" rel="noopener" aria-label="DOI for Data Science &amp; AI, Fundamental hingga Terapan" >DOI<svg class="i"><use href="#i-out"/></svg></a></article>
     </div>
-    <nav class="mobile-panel container" id="mobile-panel" aria-label="Mobile navigation" data-open="false">
-      <a href="#approach">Approach</a><a href="#capabilities">Capabilities</a><a href="#work">Selected work</a><a href="#research">Research</a><a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="home">
-    <section class="hero" style="border:0">
-      <div class="container hero-grid">
-        <div>
-          <div class="availability"><span class="status-dot"></span> Principal AI Software Engineer · UK</div>
-          <div class="eyebrow">Engineering · Applied AI · Research</div>
-          <h1>Building AI that works <span>in the real world.</span></h1>
-          <p class="hero-copy">I'm Harry Patria. I build applied AI and enterprise software, connecting engineering practice with research and operational needs.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="https://www.linkedin.com/in/harry-patria/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="socials">
-            <a href="https://github.com/Harrypatria" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://patriaco.co.uk" target="_blank" rel="noopener">Patria &amp; Co ↗</a>
-            <a href="https://convergeni.com" target="_blank" rel="noopener">Convergeni ↗</a>
-            <a href="https://scholar.google.com/" target="_blank" rel="noopener">Scholar ↗</a>
-          </div>
-        </div>
-        <aside class="profile-card" aria-label="Profile card">
-          <div class="profile-top"><span class="profile-label">PROFILE / 001</span><span class="profile-chip">Aberdeen · United Kingdom</span></div>
-          <div class="profile-monogram"><span class="monogram">HP.</span></div>
-          <div class="profile-bottom"><div><strong>Harry Patria</strong><small>AI Engineer · Researcher · Founder</small></div><span class="profile-index">ID—HP/26</span></div>
-        </aside>
-      </div>
-    </section>
-
-    <div class="proof">
-      <div class="container proof-grid">
-        <div class="proof-item"><span class="proof-value">18+</span><span class="metric-label">Years across disciplines</span></div>
-        <div class="proof-item"><span class="proof-value">94%</span><span class="metric-label">Reported model detection rate*</span></div>
-        <div class="proof-item"><span class="proof-value">2.5K+</span><span class="metric-label">Convergeni users*</span></div>
-        <div class="proof-item"><span class="proof-value">11</span><span class="metric-label">Published agent skills</span></div>
-      </div>
+    <div class="grid2 apps">
+      <article class="card book"><div><h3>ScenaLite</h3><p>Desktop workbench for scenario planning</p></div><a class="btn" href="https://patriaco.co.uk/software/scenalite" target="_blank" rel="noopener" aria-label="Get ScenaLite">Get it<svg class="i"><use href="#i-out"/></svg></a></article>
+      <article class="card book"><div><h3>TransformLite</h3><p>Visual analytics workbench</p></div><a class="btn" href="https://patriaco.co.uk/software/transformlite" target="_blank" rel="noopener" aria-label="Get TransformLite">Get it<svg class="i"><use href="#i-out"/></svg></a></article>
     </div>
+  </section>
 
-    <section id="approach">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">01 / Approach</div><h2 class="section-title">Understand first. Engineer with intent.</h2></div>
-          <p class="section-description">I work from the operational problem backwards: clarify the need, make the system legible, then build and validate the solution.</p>
-        </div>
-        <div class="principles">
-          <article class="principle"><span class="principle-no">01 — DISCOVER</span><h3>Find the real constraint</h3><p>Map users, workflows, data and failure points before choosing a solution.</p></article>
-          <article class="principle"><span class="principle-no">02 — DESIGN</span><h3>Make decisions traceable</h3><p>Turn requirements into architecture, specifications and measurable tests.</p></article>
-          <article class="principle"><span class="principle-no">03 — DELIVER</span><h3>Build for operations</h3><p>Ship with evaluation, observability, security and human oversight.</p></article>
-        </div>
-      </div>
-    </section>
+  <section class="contact" id="join">
+    <h2>Make it better with me</h2><p>Every star, fork and fix helps the next engineer find it and trust it.</p>
+    <ul class="act">
+      <li><h3>Use</h3><p>Run it on a real problem.</p><a class="btn" href="https://github.com/Harrypatria/senior-fde#readme" target="_blank" rel="noopener">Read the guide</a></li>
+      <li><h3>Star</h3><p>Help others discover it.</p><a class="btn" href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg>Star<span class='count' data-stars></span></a></li>
+      <li><h3>Fork</h3><p>Adapt it to your domain.</p><a class="btn" href="https://github.com/Harrypatria/senior-fde/fork" target="_blank" rel="noopener">Fork<span class='count' data-forks></span></a></li>
+      <li><h3>Contribute</h3><p>Report a gap or send a fix.</p><a class="btn" href="https://github.com/Harrypatria/senior-fde/issues" target="_blank" rel="noopener">Open an issue</a></li>
+    </ul>
+  </section>
 
-    <section id="capabilities">
-      <div class="container capability-layout">
-        <div>
-          <div class="eyebrow">02 / Capabilities</div>
-          <p class="capability-lead">A broad view of the problem. <span>Hands-on ownership of the build.</span></p>
-          <p class="muted" style="font-size:13px;max-width:360px">From early discovery to production systems, across business and engineering.</p>
-        </div>
-        <div class="capability-list">
-          <div class="capability"><span class="capability-index">01</span><div><strong>Agentic AI &amp; RAG</strong><small>Retrieval, tool use, evaluation and controlled actions</small></div><span>↗</span></div>
-          <div class="capability"><span class="capability-index">02</span><div><strong>Forward Deployed Engineering</strong><small>Discovery, integration, delivery and adoption</small></div><span>↗</span></div>
-          <div class="capability"><span class="capability-index">03</span><div><strong>Applied machine learning</strong><small>Anomaly detection, predictive modelling and analytics</small></div><span>↗</span></div>
-          <div class="capability"><span class="capability-index">04</span><div><strong>Enterprise software</strong><small>Cloud architecture, APIs, data services and CI/CD</small></div><span>↗</span></div>
-          <div class="capability"><span class="capability-index">05</span><div><strong>Scenario planning</strong><small>Uncertainty, systems thinking and strategic decisions</small></div><span>↗</span></div>
-        </div>
-      </div>
-    </section>
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Harry Patria, Principal AI Software Engineer, UK</span>
+    <div><a class="" href="https://www.linkedin.com/in/harry-patria/" target="_blank" rel="noopener">LinkedIn</a><a class="" href="https://github.com/Harrypatria" target="_blank" rel="noopener">GitHub</a><a class="" href="https://orcid.org/0000-0002-7844-538X" target="_blank" rel="noopener">ORCID</a><a class="" href="https://patriaco.co.uk" target="_blank" rel="noopener">Patria &amp; Co</a><a href="#top">Back to top</a></div>
+  </footer>
+</div></main>
 
-    <section id="work">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">03 / Selected work</div><h2 class="section-title">Things I've built.</h2></div>
-          <p class="section-description">Open-source tools, desktop software and a knowledge platform.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project">
-            <div class="project-head"><span class="project-type">Agent engineering</span><span class="project-mark">⌘</span></div>
-            <h3>senior-fde</h3><p>Agent skills for disciplined forward deployed engineering, from discovery and specifications to delivery.</p>
-            <div class="tags"><span class="tag">Agent Skills</span><span class="tag">FDE</span><span class="tag">Open source</span></div>
-            <a class="project-link" href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener">View repository <span>↗</span></a>
-          </article>
-          <article class="project">
-            <div class="project-head"><span class="project-type">Scenario intelligence</span><span class="project-mark">◎</span></div>
-            <h3>Scenelite</h3><p>Desktop software for scenario planning, uncertainty analysis and strategic modelling.</p>
-            <div class="tags"><span class="tag">Scenario planning</span><span class="tag">Desktop</span><span class="tag">Free</span></div>
-            <a class="project-link" href="https://patriaco.co.uk/software/scenalite" target="_blank" rel="noopener">Explore Scenelite <span>↗</span></a>
-          </article>
-          <article class="project">
-            <div class="project-head"><span class="project-type">Analytics workflow</span><span class="project-mark">⌁</span></div>
-            <h3>Transformlite</h3><p>Visual workflows for data preparation, machine learning and reporting.</p>
-            <div class="tags"><span class="tag">Analytics</span><span class="tag">Low-code</span><span class="tag">Desktop</span></div>
-            <a class="project-link" href="https://patriaco.co.uk/software/transformlite" target="_blank" rel="noopener">Explore Transformlite <span>↗</span></a>
-          </article>
-          <article class="project">
-            <div class="project-head"><span class="project-type">Learning platform</span><span class="project-mark">↗</span></div>
-            <h3>Convergeni</h3><p>Practical learning resources for data science, AI and strategy.</p>
-            <div class="tags"><span class="tag">Knowledge</span><span class="tag">AI education</span><span class="tag">Community</span></div>
-            <a class="project-link" href="https://convergeni.com" target="_blank" rel="noopener">Visit Convergeni <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
+<dialog id="cmd" aria-label="Search this site"><input id="q" type="text" placeholder="Jump to a section or link" aria-label="Search" autocomplete="off"><ul id="results"></ul></dialog>
+<dialog id="sheet" aria-label="Navigation"><form method="dialog" class="close"><button class="btn btn-ghost btn-icon" aria-label="Close navigation"><svg class="i"><use href="#i-x"/></svg></button></form><nav><a href="#top">senior-fde</a><a href="#explore">Repositories</a><a href="#learn">Handbooks</a><a href="#join">Contribute</a></nav></dialog>
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="bar"><strong id="v-title"></strong><div class="tools"><button class="btn btn-icon" id="v-out" aria-label="Zoom out">−</button><button class="btn btn-icon" id="v-in" aria-label="Zoom in">+</button><form method="dialog"><button class="btn btn-icon" aria-label="Close full screen"><svg class="i"><use href="#i-x"/></svg></button></form></div></div>
+  <div class="pan"><div class="canvas" id="v-canvas"></div></div>
+</dialog>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const all = s => [...document.querySelectorAll(s)];
+  $("year").textContent = new Date().getFullYear();
 
-    <section id="visuals">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">04 / Technical visuals</div><h2 class="section-title">Systems, drawn clearly.</h2></div>
-          <p class="section-description">SVG diagrams already stored in this repository's <code>assets/</code> folder are loaded below.</p>
-        </div>
-        <div class="visual-shell">
-          <div class="visual-header"><strong>Repository asset library</strong><span id="asset-count">SCANNING / ASSETS</span></div>
-          <div class="featured-asset" id="featured-asset"><p class="muted" id="asset-message">Loading SVG diagrams…</p><img id="featured-image" alt="Featured SVG diagram" hidden></div>
-          <div class="asset-grid" id="asset-grid"></div>
-          <p class="asset-status" id="asset-status" aria-live="polite">Assets are discovered from the public GitHub repository tree.</p>
-        </div>
-      </div>
-    </section>
+  /* theme */
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const paint = () => meta.content = document.documentElement.dataset.theme === "dark" ? "#09090b" : "#ffffff";
+  paint();
+  $("theme").onclick = () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t; paint();
+    try { localStorage.setItem("theme", t); } catch {}
+  };
 
-    <section id="research">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">05 / Research</div><h2 class="section-title">Research with practical consequences.</h2></div>
-          <p class="section-description">A continuing interest in how people, organisations and intelligent systems make decisions.</p>
-        </div>
-        <div class="research-grid">
-          <article class="research-card"><span class="eyebrow">Strategic management</span><h3>Scenario planning</h3><p>Cognition, uncertainty and the development of plausible futures.</p></article>
-          <article class="research-card"><span class="eyebrow">Applied AI</span><h3>Reliable AI systems</h3><p>Evaluation, retrieval and human oversight in operational settings.</p></article>
-          <article class="research-card"><span class="eyebrow">Knowledge engineering</span><h3>Structured knowledge</h3><p>Connecting documents, domain concepts and user workflows.</p></article>
-        </div>
-        <p style="margin:18px 0 0;font-size:12px"><a class="project-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar ↗</a> &nbsp; <a class="project-link" href="https://orcid.org/0000-0002-7844-538X" target="_blank" rel="noopener">ORCID ↗</a></p>
-      </div>
-    </section>
+  /* copy command */
+  all("[data-copy]").forEach(b => b.onclick = async () => {
+    const icon = b.querySelector("use");
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    icon.setAttribute("href", "#i-check");
+    setTimeout(() => icon.setAttribute("href", "#i-copy"), 1600);
+  });
 
-    <section id="contact" style="border-bottom:0;padding-bottom:70px">
-      <div class="container">
-        <div class="contact-card">
-          <div><div class="eyebrow">06 / Contact</div><h2>Let's work on something useful.</h2><p>For applied AI, enterprise engineering, research and collaboration.</p></div>
-          <a class="button button-primary" href="https://www.linkedin.com/in/harry-patria/" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
+  /* diagrams: <object> keeps the SVG animated and its links clickable.
+     Each one loads when it scrolls into view, so the animation starts on screen. */
+  function mount(canvas) {
+    const o = document.createElement("object");
+    o.type = "image/svg+xml"; o.data = canvas.dataset.src; o.setAttribute("aria-label", canvas.dataset.alt);
+    canvas.replaceChildren(o);
+  }
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { mount(e.target); seen.unobserve(e.target); }
+  }), {rootMargin:"0px 0px -15% 0px"});
+  let zoom = 1, base = 1200;
+  const size = () => $("v-canvas").style.width = base * zoom + "px";
+  all(".frame").forEach(f => {
+    const c = f.querySelector(".canvas");
+    seen.observe(c);
+    f.querySelector(".restart").onclick = () => mount(c);
+    f.querySelector(".zoomt").onclick = e => {
+      const fit = f.classList.toggle("fit");
+      e.currentTarget.setAttribute("aria-pressed", fit);
+      e.currentTarget.textContent = fit ? "Enlarge" : "Fit";
+    };
+    f.querySelector(".full").onclick = () => {
+      const v = $("v-canvas"), [w, h] = c.style.aspectRatio.split("/").map(Number);
+      v.style.aspectRatio = c.style.aspectRatio; v.dataset.src = c.dataset.src; v.dataset.alt = c.dataset.alt;
+      $("v-title").textContent = f.dataset.name;
+      $("viewer").showModal();
+      const box = v.parentElement;
+      base = Math.max(900, Math.min(box.clientWidth, box.clientHeight * w / h)); zoom = 1; size(); mount(v);
+    };
+    f.querySelectorAll(".tabs button").forEach(t => t.onclick = () => {
+      f.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === t));
+      c.dataset.src = t.dataset.src; c.dataset.alt = t.dataset.alt; c.style.aspectRatio = t.dataset.ratio;
+      f.dataset.name = t.dataset.name; mount(c);
+    });
+  });
+  $("v-in").onclick = () => { zoom = Math.min(3, zoom * 1.25); size(); };
+  $("v-out").onclick = () => { zoom = Math.max(.4, zoom / 1.25); size(); };
+  $("viewer").addEventListener("close", () => $("v-canvas").replaceChildren());
 
-  <footer><div class="container footer-inner"><span>© <span id="year"></span> Harry Patria</span><div class="footer-links"><a href="https://github.com/Harrypatria/harrypatria.github.io" target="_blank" rel="noopener">Source</a><a href="#home">Back to top ↑</a></div></div></footer>
+  /* live star and fork counts; left blank if GitHub is unreachable */
+  fetch("https://api.github.com/repos/Harrypatria/senior-fde")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (!d) return;
+      all("[data-stars]").forEach(e => e.textContent = d.stargazers_count);
+      all("[data-forks]").forEach(e => e.textContent = d.forks_count);
+    }).catch(() => {});
 
-  <script>
-    (() => {
-      "use strict";
-      const owner = "Harrypatria";
-      const repo = "harrypatria.github.io";
-      const branch = "main";
-      const treeUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
-      const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
-      const grid = document.getElementById("asset-grid");
-      const message = document.getElementById("asset-message");
-      const featured = document.getElementById("featured-image");
-      const status = document.getElementById("asset-status");
-      const count = document.getElementById("asset-count");
-      document.getElementById("year").textContent = new Date().getFullYear();
+  /* command menu */
+  const items = [
+    ["senior-fde demo","Section","#top"],["How an agent works","Section","#how"],["Repositories","Section","#explore"],["Impact and credentials","Section","#proof"],["Handbooks","Section","#learn"],["Contribute","Section","#join"],
+    ["senior-fde","Repository","https://github.com/Harrypatria/senior-fde"],
+    ["ScenaLite","Software","https://patriaco.co.uk/software/scenalite"],
+    ["TransformLite","Software","https://patriaco.co.uk/software/transformlite"],
+    ["Convergeni","Platform","https://convergeni.com/"],
+    ["LinkedIn","Profile","https://www.linkedin.com/in/harry-patria/"]
+  ];
+  const cmd = $("cmd"), q = $("q"), results = $("results");
+  let sel = 0;
+  const mark = () => results.querySelectorAll("a").forEach((a, i) => { a.classList.toggle("on", i === sel); if (i === sel) a.scrollIntoView({block:"nearest"}); });
+  function search() {
+    const term = q.value.trim().toLowerCase();
+    results.innerHTML = "";
+    items.filter(x => (x[0] + " " + x[1]).toLowerCase().includes(term)).forEach(([label, kind, url]) => {
+      const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+      a.href = url; a.textContent = label; s.textContent = kind; a.append(s);
+      if (url[0] !== "#") { a.target = "_blank"; a.rel = "noopener"; }
+      a.onclick = () => cmd.close();
+      li.append(a); results.append(li);
+    });
+    if (!results.children.length) results.innerHTML = '<li class="empty">No matches. Try "handbooks" or "LinkedIn".</li>';
+    sel = 0; mark();
+  }
+  const openCmd = () => { if (all("dialog[open]").length) return; q.value = ""; search(); cmd.showModal(); q.focus(); };
+  $("cmd-open").onclick = openCmd;
+  q.oninput = search;
+  q.onkeydown = e => {
+    const links = results.querySelectorAll("a");
+    if (!links.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : links.length - 1)) % links.length; mark(); }
+    if (e.key === "Enter") { e.preventDefault(); links[sel].click(); }
+  };
+  addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmd.open ? cmd.close() : openCmd(); } });
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector("kbd").textContent = "⌘ K";
 
-      const labelFor = path => path.split("/").pop().replace(/\.svg$/i,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-      const rawUrl = path => rawBase + path.split("/").map(encodeURIComponent).join("/");
+  /* mobile sheet + backdrop close */
+  $("menu").onclick = () => $("sheet").showModal();
+  all("#sheet nav a").forEach(a => a.onclick = () => $("sheet").close());
+  all("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
-      function cardFor(item) {
-        const figure = document.createElement("figure");
-        figure.className = "asset-card";
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.src = rawUrl(item.path);
-        img.alt = labelFor(item.path);
-        img.onerror = () => figure.remove();
-        const caption = document.createElement("figcaption");
-        caption.textContent = labelFor(item.path);
-        figure.append(img,caption);
-        return figure;
-      }
-
-      async function loadAssets() {
-        try {
-          const response = await fetch(treeUrl,{headers:{Accept:"application/vnd.github+json"}});
-          if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
-          const data = await response.json();
-          const files = (data.tree || []).filter(item => item.type === "blob" && /^assets\/.+\.svg$/i.test(item.path)).sort((a,b)=>a.path.localeCompare(b.path));
-          count.textContent = `${files.length} SVG FILE${files.length===1?"":"S"} FOUND`;
-          if (!files.length) {
-            message.textContent = "No SVG files found in assets/. Add diagrams to that folder to show them here.";
-            status.textContent = "No matching assets found.";
-            return;
-          }
-          const primary = files.find(item => /(architecture|framework|system|overview|agent|workflow|diagram)/i.test(item.path)) || files[0];
-          featured.src = rawUrl(primary.path);
-          featured.alt = labelFor(primary.path);
-          featured.hidden = false;
-          featured.onerror = () => { featured.hidden = true; message.textContent = "The featured SVG could not be loaded."; };
-          message.textContent = labelFor(primary.path);
-          files.filter(item=>item.path!==primary.path).forEach(item=>grid.appendChild(cardFor(item)));
-          status.textContent = "Loaded from the repository's assets/ directory. New SVG files appear automatically.";
-        } catch (error) {
-          count.textContent = "ASSET INDEX UNAVAILABLE";
-          message.textContent = "The asset index is temporarily unavailable.";
-          status.textContent = `${error.message}. Browse the SVG files directly on GitHub. `;
-          const link = document.createElement("a");
-          link.href = `https://github.com/${owner}/${repo}/tree/${branch}/assets`;
-          link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open assets folder ↗";
-          status.appendChild(link);
-        }
-      }
-      loadAssets();
-
-      const toggle = document.getElementById("menu-toggle");
-      const panel = document.getElementById("mobile-panel");
-      toggle.addEventListener("click",()=>{
-        const open = panel.dataset.open !== "true";
-        panel.dataset.open = String(open);
-        toggle.setAttribute("aria-expanded",String(open));
-        toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
-      });
-      panel.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-        panel.dataset.open="false";
-        toggle.setAttribute("aria-expanded","false");
-        toggle.setAttribute("aria-label","Open navigation");
-      }));
-    })();
-  </script>
+})();
+</script>
 </body>
 </html>
