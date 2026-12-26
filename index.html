@@ -72,7 +72,7 @@ kbd{font:500 11px var(--mono);border:1px solid var(--border);border-radius:5px;p
 .menu-btn{display:none}
 
 /* story */
-.hero{position:relative;padding:72px 0 0;text-align:center}
+.hero{position:relative;padding:32px 0 0;text-align:center}
 .hero::before{content:"";position:absolute;inset:0 0 40% 0;z-index:-1;background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
 h1{font-size:clamp(2.2rem,4.6vw,3.75rem);line-height:1.06;letter-spacing:-.05em;font-weight:600;max-width:22ch;margin:0 auto 18px;text-wrap:balance}
 .lead{font-size:1.125rem;color:var(--muted-fg);text-wrap:balance}
@@ -85,6 +85,13 @@ section.block{padding:112px 0 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
 h2.title{font-size:clamp(1.85rem,3.8vw,3rem);letter-spacing:-.045em;line-height:1.08;font-weight:600;text-wrap:balance}
 .head p{color:var(--muted-fg);margin-top:8px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.banner{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.badgerow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:20px;min-height:24px}
+.badgerow img{height:24px;width:auto}
+.hero .cta{margin-top:16px}
+.hero .cta .btn{flex:0 1 auto;min-width:220px}
 
 /* interactive frame */
 .frame{overflow:hidden;box-shadow:var(--shadow);text-align:left}
@@ -140,13 +147,13 @@ body:has(dialog[open]){overflow:hidden}
   .act{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .frame .canvas{width:860px}
+  .frame .canvas,.banner .canvas{width:860px}
   .frame.fit .canvas{width:100%}
   .hint{display:block}
 }
 @media(max-width:680px){
   .wrap{width:calc(100% - 24px)}
-  .hero{padding-top:44px}.cta .btn{flex:1 1 100%}
+  .hero{padding-top:16px}.cta .btn{flex:1 1 100%}
   section.block{padding-top:72px}.contact{margin-top:72px}
   .grid2,.act{grid-template-columns:minmax(0,1fr)}
   .nav{gap:10px}.nav-cta{display:none}
@@ -187,15 +194,32 @@ html:not(.js) .needs-js{display:none}
 
 <main id="main"><div class="wrap">
   <div class="hero" id="top">
-    <h1>Stop AI coding agents from hallucinating premature code.</h1>
-    <p class="lead">senior-fde blocks the build until your spec passes. Open source.</p>
-    <div class="cta"><a class="btn btn-primary btn-lg" href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg>Star senior-fde<span class='count' data-stars></span></a><button class="btn btn-lg copy needs-js" data-copy="npx senior-fde" aria-label="Copy the command npx senior-fde">npx senior-fde<svg class="i"><use href="#i-copy"/></svg></button></div>
+    <h1 class="sr">Harry Patria: stop AI coding agents from hallucinating premature code</h1>
+    <div class="pan banner" tabindex="0" role="region" aria-label="Profile overview"><div class="canvas" style="aspect-ratio:1200/320" data-eager data-src="assets/hero-banner.svg" data-alt="Harry Patria: open-source AI. Stars, followers, years of AI leadership, users trained, clients and use cases"><noscript><img src="assets/hero-banner.svg" alt="Harry Patria: open-source AI overview"></noscript></div></div>
+    <p class="hint">Swipe to see the whole banner.</p>
+    <p class="badgerow">
+      <a href="https://github.com/Harrypatria" target="_blank" rel="noopener"><img src="https://img.shields.io/github/followers/Harrypatria?style=flat-square&label=Follow&color=0284C7&logo=github" alt="Follow Harrypatria" height="24"></a>
+      <a href="https://github.com/Harrypatria?tab=repositories" target="_blank" rel="noopener"><img src="https://img.shields.io/github/stars/Harrypatria?style=flat-square&label=Total%20Stars&color=27272A&logo=github" alt="Total GitHub stars" height="24"></a>
+      <a href="https://github.com/Harrypatria/senior-fde" target="_blank" rel="noopener"><img src="https://img.shields.io/github/last-commit/Harrypatria/senior-fde?style=flat-square&label=Updated&color=27272A&logo=github" alt="senior-fde last updated" height="24"></a>
+      <a href="https://convergeni.com/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/Convergeni-27272A?style=flat-square" alt="Convergeni" height="24"></a>
+      <a href="https://patriaco.co.uk" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/Patria%20%26%20Co.-27272A?style=flat-square" alt="Patria &amp; Co." height="24"></a>
+    </p>
+    <div class="cta"><button class="btn btn-lg copy needs-js" data-copy="npx senior-fde" aria-label="Copy the command npx senior-fde">npx senior-fde<svg class="i"><use href="#i-copy"/></svg></button></div>
     <figure class="card frame" data-name="One prompt, followed to proof">
   <div class="bar"><strong>One prompt, followed to proof</strong><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View One prompt, followed to proof full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
   <div class="pan" tabindex="0" role="region" aria-label="One prompt, followed to proof"><div class="canvas" style="aspect-ratio:1200/520" data-src="assets/claude-journey.svg" data-alt="The senior-fde journey: a prompt passes discovery, specification and a validation gate before code, ending in verified results"><noscript><img src="assets/claude-journey.svg" alt="The senior-fde journey: a prompt passes discovery, specification and a validation gate before code, ending in verified results"></noscript></div></div>
 </figure>
     <p class="hint">Swipe the diagram to follow it.</p>
   </div>
+
+  <section class="block" id="explore">
+    <div class="head"><div><h2 class="title">Pick a repo. Run it today.</h2><p>Select any track or tile to open its code.</p></div>
+      <a class="btn" href="https://github.com/Harrypatria?tab=repositories" target="_blank" rel="noopener">Browse all repositories<svg class="i"><use href="#i-out"/></svg></a></div>
+    <figure class="card frame" data-name="Repository chronicle">
+  <div class="bar"><div class="tabs needs-js" role="group" aria-label="Choose a view"><button aria-pressed="true" data-src="assets/repo-timeline-scurve.svg" data-ratio="1200/736" data-name="Repository chronicle" data-alt="Repository chronicle: twelve flagship repositories drawn as S-curve tracks, each clickable">Chronicle</button><button aria-pressed="false" data-src="assets/repo-periodic-table.svg" data-ratio="1200/572" data-name="Periodic table of repositories" data-alt="Clickable periodic table of repositories grouped by domain">Periodic table</button></div><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
+  <div class="pan" tabindex="0" role="region" aria-label="Repository diagram"><div class="canvas" style="aspect-ratio:1200/736" data-src="assets/repo-timeline-scurve.svg" data-alt="Repository chronicle: twelve flagship repositories drawn as S-curve tracks, each clickable"><noscript><img src="assets/repo-timeline-scurve.svg" alt="Repository chronicle"></noscript></div></div>
+</figure>
+  </section>
 
   <section class="block" id="how">
     <div class="head"><div><h2 class="title">An agent is a loop, not a prompt</h2><p>Six stages, with every result fed back.</p></div>
@@ -206,14 +230,7 @@ html:not(.js) .needs-js{display:none}
 </figure>
   </section>
 
-  <section class="block" id="explore">
-    <div class="head"><div><h2 class="title">Pick a repo. Run it today.</h2><p>Select any tile to open its code.</p></div>
-      <a class="btn" href="https://github.com/Harrypatria?tab=repositories" target="_blank" rel="noopener">Browse all repositories<svg class="i"><use href="#i-out"/></svg></a></div>
-    <figure class="card frame" data-name="Periodic table of repositories">
-  <div class="bar"><strong>Periodic table of repositories</strong><div class="tools needs-js"><button class="btn zoomt" aria-pressed="false">Fit</button><button class="btn btn-icon restart" aria-label="Restart animation" title="Restart"><svg class="i"><use href="#i-replay"/></svg></button><button class="btn btn-icon full" aria-label="View Periodic table of repositories full screen" title="Full screen"><svg class="i"><use href="#i-max"/></svg></button></div></div>
-  <div class="pan" tabindex="0" role="region" aria-label="Periodic table of repositories"><div class="canvas" style="aspect-ratio:1200/572" data-src="assets/repo-periodic-table.svg" data-alt="Clickable periodic table of repositories grouped by domain, with stars and forks"><noscript><img src="assets/repo-periodic-table.svg" alt="Clickable periodic table of repositories grouped by domain, with stars and forks"></noscript></div></div>
-</figure>
-  </section>
+
 
   <section class="block" id="proof">
     <div class="head"><div><h2 class="title">Built on field work</h2><p>Energy, research and enterprise delivery, turned into tools you can use.</p></div></div>
@@ -294,6 +311,7 @@ html:not(.js) .needs-js{display:none}
   const seen = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { mount(e.target); seen.unobserve(e.target); }
   }), {rootMargin:"0px 0px -15% 0px"});
+  all("[data-eager]").forEach(mount);
   let zoom = 1, base = 1200;
   const size = () => $("v-canvas").style.width = base * zoom + "px";
   all(".frame").forEach(f => {
@@ -333,7 +351,7 @@ html:not(.js) .needs-js{display:none}
 
   /* command menu */
   const items = [
-    ["senior-fde demo","Section","#top"],["How an agent works","Section","#how"],["Repositories","Section","#explore"],["Impact and credentials","Section","#proof"],["Handbooks","Section","#learn"],["Contribute","Section","#join"],
+    ["Overview","Section","#top"],["How an agent works","Section","#how"],["Repositories","Section","#explore"],["Impact and credentials","Section","#proof"],["Handbooks","Section","#learn"],["Contribute","Section","#join"],
     ["senior-fde","Repository","https://github.com/Harrypatria/senior-fde"],
     ["ScenaLite","Software","https://patriaco.co.uk/software/scenalite"],
     ["TransformLite","Software","https://patriaco.co.uk/software/transformlite"],
